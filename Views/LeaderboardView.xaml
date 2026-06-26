@@ -1,0 +1,85 @@
+<UserControl x:Class="SurvivalArena.Views.LeaderboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#0a0a14">
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" MinWidth="550">
+        <Border Background="#12101e" CornerRadius="12" BorderBrush="#229B30FF" BorderThickness="1"
+                Padding="20,15">
+            <Border.Effect>
+                <DropShadowEffect Color="#9B30FF" BlurRadius="20" ShadowDepth="0" Opacity="0.15"/>
+            </Border.Effect>
+            <StackPanel>
+                <!-- Başlık -->
+                <Grid Margin="0,0,0,15">
+                    <TextBlock Text="🏆 SKOR TABLOSU 🏆" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"
+                               FontFamily="Consolas">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FFD700" Offset="0"/>
+                                <GradientStop Color="#c580ff" Offset="1"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#FFD700" BlurRadius="12" ShadowDepth="0" Opacity="0.3"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </Grid>
+
+                <!-- Sekmeler -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
+                    <Button Content="GLOBAL" Style="{StaticResource DifficultyButtonActive}"
+                            Width="100" Height="30" Margin="0,0,8,0"/>
+                    <Button Content="ARKADAŞLAR" Style="{StaticResource DifficultyButton}"
+                            Width="110" Height="30"/>
+                </StackPanel>
+
+                <!-- Tablo başlıkları -->
+                <Border Background="#15ffffff" CornerRadius="6,6,0,0" Padding="15,8"
+                        BorderBrush="#229B30FF" BorderThickness="1,1,1,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="35"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="55"/>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="#" Foreground="#777" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                        <TextBlock Text="OYUNCU" Grid.Column="1" Foreground="#777" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                        <TextBlock Text="SEVİYE" Grid.Column="2" Foreground="#777" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                        <TextBlock Text="SKOR" Grid.Column="3" Foreground="#777" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                        <TextBlock Text="SÜRE" Grid.Column="4" Foreground="#777" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                    </Grid>
+                </Border>
+
+                <StackPanel x:Name="ScoresList"/>
+
+                <TextBlock x:Name="EmptyLabel" Text="Henüz skor yok. Oyun oynayın!" FontSize="13"
+                           Foreground="#555" HorizontalAlignment="Center" Margin="0,20,0,20"
+                           FontFamily="Consolas" Visibility="Collapsed"/>
+
+                <!-- Alt bilgi -->
+                <Border Background="#0cffffff" CornerRadius="6" Padding="12,8" Margin="0,10,0,0"
+                        BorderBrush="#159B30FF" BorderThickness="1">
+                    <Grid>
+                        <TextBlock x:Name="RankLabel" Text="" Foreground="#aaa" FontFamily="Consolas" FontSize="12"/>
+                        <TextBlock x:Name="ScoreLabel" Text="" Foreground="#c580ff" FontFamily="Consolas"
+                                   FontSize="12" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <!-- Butonlar -->
+                <Grid Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="YENİLE" Style="{StaticResource MenuButtonSecondary}"
+                            Width="120" Padding="10,8" HorizontalAlignment="Left" Click="Refresh_Click"/>
+                    <Button Content="◀ GERİ" Grid.Column="1" Style="{StaticResource MenuButtonSecondary}"
+                            Width="120" Padding="10,8" Click="Back_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

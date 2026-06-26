@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Enemies\**\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Sounds\**\*.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Backgrounds\main_menu_bg.png" />
+    <Resource Include="Assets\Backgrounds\map.png" />
+    <Resource Include="Assets\Backgrounds\level_up_bg.png" />
+    <Resource Include="Assets\Characters\mainch.png" />
+    <Resource Include="Assets\Icons\heart.png" />
+    <Resource Include="Assets\Icons\Skills\*.png" />
+    <Resource Include="Assets\Icons\XpOrbs\*.png" />
+  </ItemGroup>
+
+</Project>

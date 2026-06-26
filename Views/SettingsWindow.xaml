@@ -1,0 +1,342 @@
+<Window x:Class="SurvivalArena.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterOwner"
+        KeyDown="Window_KeyDown"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <!-- Overlay arka plan -->
+    <Grid x:Name="OverlayRoot" MouseLeftButtonDown="Overlay_Click">
+        <Rectangle x:Name="OverlayBg" Fill="#CC000010" Opacity="0"/>
+
+        <!-- Ana Panel -->
+        <Border x:Name="MainPanel" Width="700" Height="480"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                CornerRadius="8" BorderThickness="2"
+                RenderTransformOrigin="0.5,0.5">
+            <Border.Background>
+                <SolidColorBrush Color="#1A0A2E"/>
+            </Border.Background>
+            <Border.BorderBrush>
+                <SolidColorBrush Color="#6B00CC"/>
+            </Border.BorderBrush>
+            <Border.Effect>
+                <DropShadowEffect Color="#6B00CC" BlurRadius="30" ShadowDepth="0" Opacity="0.4"/>
+            </Border.Effect>
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="PanelScale" ScaleX="0.8" ScaleY="0.8"/>
+            </Border.RenderTransform>
+
+            <Grid Margin="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="55"/>
+                </Grid.RowDefinitions>
+
+                <!-- ═══ HEADER ═══ -->
+                <Grid Grid.Row="0" Margin="20,0">
+                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Grid.Column="0" Height="1" VerticalAlignment="Center" Width="80" HorizontalAlignment="Right" Margin="0,0,10,0">
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="Transparent" Offset="0"/>
+                                    <GradientStop Color="#CC2200" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <TextBlock Grid.Column="1" Text="✦ AYARLAR ✦" FontSize="20" FontWeight="Bold"
+                                   FontFamily="{StaticResource SettingsCinzelFont}"
+                                   Foreground="{StaticResource SettingsRedAccentBrush}"
+                                   VerticalAlignment="Center"/>
+                        <Rectangle Grid.Column="2" Height="1" VerticalAlignment="Center" Width="80" HorizontalAlignment="Left" Margin="10,0,0,0">
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#CC2200" Offset="0"/>
+                                    <GradientStop Color="Transparent" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </Grid>
+                    <Button Content="✕" Style="{StaticResource SettingsCloseButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Click="Close_Click"/>
+                </Grid>
+
+                <!-- ═══ CONTENT: SIDEBAR + TAB PANELS ═══ -->
+                <Grid Grid.Row="1" Margin="15,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="1"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Sidebar -->
+                    <StackPanel Grid.Column="0" Margin="5,5,10,5">
+                        <Button x:Name="TabSes" Content="🔊  SES" Click="TabSes_Click"
+                                Style="{StaticResource SettingsTabActive}" Margin="0,0,0,4"/>
+                        <Button x:Name="TabOyun" Content="🎮  OYUN" Click="TabOyun_Click"
+                                Style="{StaticResource SettingsTabInactive}" Margin="0,0,0,4"/>
+                        <Button x:Name="TabGoruntu" Content="🖥  GÖRÜNTÜ" Click="TabGoruntu_Click"
+                                Style="{StaticResource SettingsTabInactive}" Margin="0,0,0,4"/>
+                        <Button x:Name="TabKontrol" Content="⌨  KONTROLLER" Click="TabKontrol_Click"
+                                Style="{StaticResource SettingsTabInactive}"/>
+                    </StackPanel>
+
+                    <!-- Separator -->
+                    <Rectangle Grid.Column="1" Fill="#3A1A4E" Width="1"/>
+
+                    <!-- ═══ TAB 1: SES ═══ -->
+                    <Grid x:Name="PanelSes" Grid.Column="2" Margin="15,5,5,5">
+                        <StackPanel>
+                            <TextBlock Text="SES AYARLARI" FontSize="14" FontWeight="Bold"
+                                       FontFamily="{StaticResource SettingsCinzelFont}"
+                                       Foreground="{StaticResource SettingsRedAccentBrush}" Margin="0,0,0,18"/>
+                            <!-- ANA SES -->
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="40"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="ANA SES" Foreground="{StaticResource SettingsLabelBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Slider x:Name="SliderMaster" Grid.Column="1" Value="80"
+                                        Style="{StaticResource SettingsSlider}" VerticalAlignment="Center"
+                                        ValueChanged="SliderMaster_Changed"/>
+                                <TextBlock x:Name="LblMaster" Grid.Column="2" Text="80%" HorizontalAlignment="Right"
+                                           Foreground="{StaticResource SettingsRedAccentBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                            </Grid>
+                            <!-- MÜZİK SESİ -->
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="40"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="MÜZİK SESİ" Foreground="{StaticResource SettingsLabelBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Slider x:Name="SliderMusic" Grid.Column="1" Value="60"
+                                        Style="{StaticResource SettingsSlider}" VerticalAlignment="Center"
+                                        ValueChanged="SliderMusic_Changed"/>
+                                <TextBlock x:Name="LblMusic" Grid.Column="2" Text="60%" HorizontalAlignment="Right"
+                                           Foreground="{StaticResource SettingsRedAccentBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                            </Grid>
+                            <!-- EFEKT SESİ -->
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="40"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="EFEKT SESİ" Foreground="{StaticResource SettingsLabelBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Slider x:Name="SliderSfx" Grid.Column="1" Value="90"
+                                        Style="{StaticResource SettingsSlider}" VerticalAlignment="Center"
+                                        ValueChanged="SliderSfx_Changed"/>
+                                <TextBlock x:Name="LblSfx" Grid.Column="2" Text="90%" HorizontalAlignment="Right"
+                                           Foreground="{StaticResource SettingsRedAccentBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                            </Grid>
+                            <!-- Togglelar -->
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="SESİ AÇ / KAPAT" Foreground="{StaticResource SettingsLabelBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleSound" Grid.Column="1" IsChecked="True"
+                                              Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="MÜZİĞİ AÇ / KAPAT" Foreground="{StaticResource SettingsLabelBrush}"
+                                           FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleMusic" Grid.Column="1" IsChecked="True"
+                                              Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ═══ TAB 2: OYUN ═══ -->
+                    <Grid x:Name="PanelOyun" Grid.Column="2" Margin="15,5,5,5" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="OYUN AYARLARI" FontSize="14" FontWeight="Bold"
+                                       FontFamily="{StaticResource SettingsCinzelFont}"
+                                       Foreground="{StaticResource SettingsRedAccentBrush}" Margin="0,0,0,18"/>
+                            <!-- Zorluk -->
+                            <TextBlock Text="ZORLUK" Foreground="{StaticResource SettingsLabelBrush}"
+                                       FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                <Button x:Name="DiffEasy" Content="KOLAY" Click="DiffEasy_Click"
+                                        Style="{StaticResource SettingsSegmentInactive}"/>
+                                <Button x:Name="DiffNormal" Content="NORMAL" Click="DiffNormal_Click"
+                                        Style="{StaticResource SettingsSegmentActive}"/>
+                                <Button x:Name="DiffHard" Content="ZOR" Click="DiffHard_Click"
+                                        Style="{StaticResource SettingsSegmentInactive}"/>
+                                <Button x:Name="DiffHell" Content="CEHENNEM" Click="DiffHell_Click"
+                                        Style="{StaticResource SettingsSegmentInactive}"/>
+                            </StackPanel>
+                            <!-- Toggle satırları -->
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="OTOMATİK HEDEFLEME" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleAutoAim" Grid.Column="1" IsChecked="True" Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="DASH SİSTEMİ" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleDash" Grid.Column="1" IsChecked="True" Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="HASAR GÖSTERGESİ" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleDmg" Grid.Column="1" IsChecked="True" Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="KRİTİK VURUŞ GÖSTERGESİ" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleCrit" Grid.Column="1" IsChecked="True" Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="EKRAN TİTREMESİ" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleShake" Grid.Column="1" IsChecked="True" Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ═══ TAB 3: GÖRÜNTÜ ═══ -->
+                    <Grid x:Name="PanelGoruntu" Grid.Column="2" Margin="15,5,5,5" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="GÖRÜNTÜ AYARLARI" FontSize="14" FontWeight="Bold"
+                                       FontFamily="{StaticResource SettingsCinzelFont}"
+                                       Foreground="{StaticResource SettingsRedAccentBrush}" Margin="0,0,0,15"/>
+                            <!-- Çözünürlük -->
+                            <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="ÇÖZÜNÜRLÜK" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="CmbResolution" Grid.Column="1" Style="{StaticResource SettingsComboBox}" SelectedIndex="2" HorizontalAlignment="Left" Width="180">
+                                    <ComboBoxItem Content="1280 x 720"/><ComboBoxItem Content="1600 x 900"/>
+                                    <ComboBoxItem Content="1920 x 1080"/><ComboBoxItem Content="2560 x 1440"/>
+                                </ComboBox>
+                            </Grid>
+                            <!-- Pencere Modu -->
+                            <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="PENCERE MODU" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button x:Name="WndWindowed" Content="PENCERE" Click="WndWindowed_Click" Style="{StaticResource SettingsSegmentInactive}"/>
+                                    <Button x:Name="WndBorderless" Content="SINIRSIZ" Click="WndBorderless_Click" Style="{StaticResource SettingsSegmentInactive}"/>
+                                    <Button x:Name="WndFullscreen" Content="TAM EKRAN" Click="WndFullscreen_Click" Style="{StaticResource SettingsSegmentActive}"/>
+                                </StackPanel>
+                            </Grid>
+                            <!-- VSync -->
+                            <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="VSYNC" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="ToggleVsync" Grid.Column="1" IsChecked="True" Style="{StaticResource SettingsToggle}"/>
+                            </Grid>
+                            <!-- Gölge Kalitesi -->
+                            <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="GÖLGE KALİTESİ" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button x:Name="ShadowLow" Content="DÜŞÜK" Click="ShadowLow_Click" Style="{StaticResource SettingsSegmentInactive}"/>
+                                    <Button x:Name="ShadowMed" Content="ORTA" Click="ShadowMed_Click" Style="{StaticResource SettingsSegmentInactive}"/>
+                                    <Button x:Name="ShadowHigh" Content="YÜKSEK" Click="ShadowHigh_Click" Style="{StaticResource SettingsSegmentActive}"/>
+                                </StackPanel>
+                            </Grid>
+                            <!-- Efekt Kalitesi -->
+                            <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="EFEKT KALİTESİ" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button x:Name="FxLow" Content="DÜŞÜK" Click="FxLow_Click" Style="{StaticResource SettingsSegmentInactive}"/>
+                                    <Button x:Name="FxMed" Content="ORTA" Click="FxMed_Click" Style="{StaticResource SettingsSegmentInactive}"/>
+                                    <Button x:Name="FxHigh" Content="YÜKSEK" Click="FxHigh_Click" Style="{StaticResource SettingsSegmentActive}"/>
+                                </StackPanel>
+                            </Grid>
+                            <!-- Parlaklık -->
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="PARLAKLIK" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Slider x:Name="SliderBrightness" Grid.Column="1" Value="70" Style="{StaticResource SettingsSlider}" VerticalAlignment="Center" ValueChanged="SliderBrightness_Changed"/>
+                                <TextBlock x:Name="LblBrightness" Grid.Column="2" Text="70%" HorizontalAlignment="Right" Foreground="{StaticResource SettingsRedAccentBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ═══ TAB 4: KONTROLLER ═══ -->
+                    <Grid x:Name="PanelKontrol" Grid.Column="2" Margin="15,5,5,5" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="KONTROL AYARLARI" FontSize="14" FontWeight="Bold"
+                                       FontFamily="{StaticResource SettingsCinzelFont}"
+                                       Foreground="{StaticResource SettingsRedAccentBrush}" Margin="0,0,0,15"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="36"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="38"/><RowDefinition Height="38"/>
+                                    <RowDefinition Height="38"/><RowDefinition Height="38"/>
+                                    <RowDefinition Height="38"/><RowDefinition Height="38"/>
+                                    <RowDefinition Height="38"/>
+                                </Grid.RowDefinitions>
+                                <!-- YUKARI -->
+                                <TextBlock Grid.Row="0" Text="YUKARI" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Button x:Name="BtnKeyUp" Grid.Row="0" Grid.Column="1" Content="W" Style="{StaticResource SettingsKeyBindButton}" Click="KeyBind_Click" Tag="Up"/>
+                                <Button Grid.Row="0" Grid.Column="2" Content="↺" Style="{StaticResource SettingsRebindButton}" Click="KeyReset_Click" Tag="Up"/>
+                                <!-- AŞAĞI -->
+                                <TextBlock Grid.Row="1" Text="AŞAĞI" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Button x:Name="BtnKeyDown" Grid.Row="1" Grid.Column="1" Content="S" Style="{StaticResource SettingsKeyBindButton}" Click="KeyBind_Click" Tag="Down"/>
+                                <Button Grid.Row="1" Grid.Column="2" Content="↺" Style="{StaticResource SettingsRebindButton}" Click="KeyReset_Click" Tag="Down"/>
+                                <!-- SOLA -->
+                                <TextBlock Grid.Row="2" Text="SOLA" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Button x:Name="KeyLeft" Grid.Row="2" Grid.Column="1" Content="A" Style="{StaticResource SettingsKeyBindButton}" Click="KeyBind_Click" Tag="Left"/>
+                                <Button Grid.Row="2" Grid.Column="2" Content="↺" Style="{StaticResource SettingsRebindButton}" Click="KeyReset_Click" Tag="Left"/>
+                                <!-- SAĞA -->
+                                <TextBlock Grid.Row="3" Text="SAĞA" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Button x:Name="KeyRight" Grid.Row="3" Grid.Column="1" Content="D" Style="{StaticResource SettingsKeyBindButton}" Click="KeyBind_Click" Tag="Right"/>
+                                <Button Grid.Row="3" Grid.Column="2" Content="↺" Style="{StaticResource SettingsRebindButton}" Click="KeyReset_Click" Tag="Right"/>
+                                <!-- DASH -->
+                                <TextBlock Grid.Row="4" Text="DASH" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Button x:Name="KeyDash" Grid.Row="4" Grid.Column="1" Content="SHIFT" Style="{StaticResource SettingsKeyBindButton}" Click="KeyBind_Click" Tag="Dash"/>
+                                <Button Grid.Row="4" Grid.Column="2" Content="↺" Style="{StaticResource SettingsRebindButton}" Click="KeyReset_Click" Tag="Dash"/>
+                                <!-- ATEŞ -->
+                                <TextBlock Grid.Row="5" Text="ATEŞ" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Button x:Name="KeyFire" Grid.Row="5" Grid.Column="1" Content="SPACE" Style="{StaticResource SettingsKeyBindButton}" Click="KeyBind_Click" Tag="Fire"/>
+                                <Button Grid.Row="5" Grid.Column="2" Content="↺" Style="{StaticResource SettingsRebindButton}" Click="KeyReset_Click" Tag="Fire"/>
+                                <!-- DURAKLAT -->
+                                <TextBlock Grid.Row="6" Text="DURAKLAT" Foreground="{StaticResource SettingsLabelBrush}" FontFamily="{StaticResource SettingsCinzelFont}" FontSize="11" VerticalAlignment="Center"/>
+                                <Button x:Name="KeyPause" Grid.Row="6" Grid.Column="1" Content="ESC" Style="{StaticResource SettingsKeyBindButton}" Click="KeyBind_Click" Tag="Pause"/>
+                                <Button Grid.Row="6" Grid.Column="2" Content="↺" Style="{StaticResource SettingsRebindButton}" Click="KeyReset_Click" Tag="Pause"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- ═══ FOOTER ═══ -->
+                <Grid Grid.Row="2" Margin="20,0,20,12">
+                    <Button Content="VARSAYILANLARA DÖN" Style="{StaticResource SettingsDefaultsButton}"
+                            HorizontalAlignment="Left" Click="Defaults_Click"/>
+                    <Button Content="KAYDET" Style="{StaticResource SettingsSaveButton}"
+                            HorizontalAlignment="Right" Click="Save_Click"/>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

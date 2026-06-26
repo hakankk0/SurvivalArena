@@ -1,0 +1,256 @@
+<UserControl x:Class="SurvivalArena.Views.MainMenu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent"
+             Loaded="MainMenu_Loaded"
+             KeyDown="MainMenu_KeyDown"
+             Focusable="True">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="MainMenuResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid x:Name="RootGrid">
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  KATMAN 1: Arka plan görseli                -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Image Source="/Assets/Backgrounds/main_menu_bg.png" 
+               Stretch="UniformToFill" 
+               HorizontalAlignment="Center" 
+               VerticalAlignment="Center"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  KATMAN 2: Vignette overlay (koyu kenarlar) -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <RadialGradientBrush GradientOrigin="0.5,0.5" Center="0.5,0.5"
+                                     RadiusX="0.75" RadiusY="0.75">
+                    <GradientStop Color="#00000000" Offset="0.0"/>
+                    <GradientStop Color="#44000000" Offset="0.65"/>
+                    <GradientStop Color="#CC000008" Offset="1.0"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  KATMAN 3: Koyu overlay (kontrastı artırır) -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Rectangle Fill="#99000010"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  KATMAN 4: Parçacık canvas                  -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Canvas x:Name="ParticleCanvas" ClipToBounds="True"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  SOL ÜST: Versiyon numarası                -->
+        <!-- ═══════════════════════════════════════════ -->
+        <TextBlock Text="v1.0.0" 
+                   FontSize="12" 
+                   Foreground="White" 
+                   Opacity="0.6"
+                   FontFamily="{StaticResource CinzelFont}"
+                   VerticalAlignment="Top" 
+                   HorizontalAlignment="Left" 
+                   Margin="20,15"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  MERKEZ: Logo + Butonlar                    -->
+        <!-- ═══════════════════════════════════════════ -->
+        <StackPanel HorizontalAlignment="Center" 
+                    VerticalAlignment="Center"
+                    Margin="0,-40,0,0">
+
+            <!-- ── SURVIVAL başlık ── -->
+            <TextBlock x:Name="TitleSurvival"
+                       Text="SURVIVAL" 
+                       FontSize="80" 
+                       FontFamily="{StaticResource CinzelDecorativeFont}"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center">
+                <TextBlock.Foreground>
+                    <SolidColorBrush Color="{StaticResource GoldText}"/>
+                </TextBlock.Foreground>
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="{StaticResource GoldText}" 
+                                      BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <!-- ── ARENA başlık ── -->
+            <TextBlock Text="ARENA" 
+                       FontSize="56" 
+                       FontFamily="{StaticResource CinzelDecorativeFont}"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,-10,0,0">
+                <TextBlock.Foreground>
+                    <SolidColorBrush Color="{StaticResource RedAccent}"/>
+                </TextBlock.Foreground>
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="{StaticResource RedAccent}" 
+                                      BlurRadius="20" ShadowDepth="0" Opacity="0.7"/>
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <!-- ── Dekoratif ayırıcı çizgi (⚔ ikonlu) ── -->
+            <Grid Margin="0,12,0,20" Width="300">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Sol çizgi -->
+                <Rectangle Grid.Column="0" Height="1" VerticalAlignment="Center">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <GradientStop Color="Transparent" Offset="0"/>
+                            <GradientStop Color="{StaticResource RedAccent}" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!-- Kılıç ikonu -->
+                <TextBlock Grid.Column="1" Text="⚔" FontSize="16" Margin="8,0"
+                           VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock.Foreground>
+                        <SolidColorBrush Color="{StaticResource RedAccent}"/>
+                    </TextBlock.Foreground>
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="{StaticResource RedAccent}" 
+                                          BlurRadius="8" ShadowDepth="0" Opacity="0.6"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+
+                <!-- Sağ çizgi -->
+                <Rectangle Grid.Column="2" Height="1" VerticalAlignment="Center">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <GradientStop Color="{StaticResource RedAccent}" Offset="0"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Grid>
+
+            <!-- ════════════════════════════ -->
+            <!--  BUTONLAR                    -->
+            <!-- ════════════════════════════ -->
+
+            <!-- BAŞLA -->
+            <Button x:Name="BtnStart"
+                    Style="{StaticResource MainMenuPrimaryButton}"
+                    Command="{Binding StartGameCommand}"
+                    Opacity="0"
+                    RenderTransformOrigin="0.5,0.5">
+                <Button.RenderTransform>
+                    <TranslateTransform Y="20"/>
+                </Button.RenderTransform>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="▶" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"
+                               Foreground="White"/>
+                    <TextBlock Text="BAŞLA" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"
+                               FontFamily="{StaticResource CinzelFont}" Foreground="White"/>
+                </StackPanel>
+            </Button>
+
+            <!-- AYARLAR -->
+            <Button x:Name="BtnSettings"
+                    Style="{StaticResource MainMenuSecondaryButton}"
+                    Command="{Binding OpenSettingsCommand}"
+                    Opacity="0"
+                    RenderTransformOrigin="0.5,0.5">
+                <Button.RenderTransform>
+                    <TranslateTransform Y="20"/>
+                </Button.RenderTransform>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="⚙" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"
+                               Foreground="{StaticResource SecondaryTextBrush}"/>
+                    <TextBlock Text="AYARLAR" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
+                               FontFamily="{StaticResource CinzelFont}" 
+                               Foreground="{StaticResource SecondaryTextBrush}"/>
+                </StackPanel>
+            </Button>
+
+            <!-- SKOR TABLOSU -->
+            <Button x:Name="BtnLeaderboard"
+                    Style="{StaticResource MainMenuSecondaryButton}"
+                    Command="{Binding OpenLeaderboardCommand}"
+                    Opacity="0"
+                    RenderTransformOrigin="0.5,0.5">
+                <Button.RenderTransform>
+                    <TranslateTransform Y="20"/>
+                </Button.RenderTransform>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="🏆" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"
+                               Foreground="{StaticResource SecondaryTextBrush}"/>
+                    <TextBlock Text="SKOR TABLOSU" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
+                               FontFamily="{StaticResource CinzelFont}" 
+                               Foreground="{StaticResource SecondaryTextBrush}"/>
+                </StackPanel>
+            </Button>
+
+            <!-- ÇIKIŞ -->
+            <Button x:Name="BtnExit"
+                    Style="{StaticResource MainMenuExitButton}"
+                    Command="{Binding ExitCommand}"
+                    Opacity="0"
+                    RenderTransformOrigin="0.5,0.5">
+                <Button.RenderTransform>
+                    <TranslateTransform Y="20"/>
+                </Button.RenderTransform>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="✕" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"
+                               Foreground="{StaticResource ExitTextBrush}"/>
+                    <TextBlock Text="ÇIKIŞ" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
+                               FontFamily="{StaticResource CinzelFont}" 
+                               Foreground="{StaticResource ExitTextBrush}"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  SOL ALT: Daire ikon butonlar               -->
+        <!-- ═══════════════════════════════════════════ -->
+        <StackPanel Orientation="Horizontal" 
+                    VerticalAlignment="Bottom" 
+                    HorizontalAlignment="Left"
+                    Margin="20,0,0,20">
+            <Button Style="{StaticResource MainMenuCircleButton}" 
+                    Content="💬" ToolTip="Discord"/>
+            <Button Style="{StaticResource MainMenuCircleButton}" 
+                    Content="⚙" ToolTip="Hızlı Ayarlar"
+                    Command="{Binding OpenSettingsCommand}"/>
+        </StackPanel>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  SAĞ ALT: Daire ikon buton                  -->
+        <!-- ═══════════════════════════════════════════ -->
+        <StackPanel Orientation="Horizontal" 
+                    VerticalAlignment="Bottom" 
+                    HorizontalAlignment="Right"
+                    Margin="0,0,20,20">
+            <Button Style="{StaticResource MainMenuCircleButton}" 
+                    Content="🎮" ToolTip="Gamepad Ayarları"/>
+        </StackPanel>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--  ÜST Vignette çizgisi (dekoratif)          -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Rectangle VerticalAlignment="Top" Height="3" Opacity="0.4">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                    <GradientStop Color="Transparent" Offset="0"/>
+                    <GradientStop Color="{StaticResource RedAccent}" Offset="0.5"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</UserControl>
