@@ -12,7 +12,7 @@ A 2D rogue-like survival game built entirely from scratch using WPF and C#.
 
 **Survival Arena** is a personal game project. What makes this project special is that **no external game engine (like Unity or Godot) was used**. I wrote a custom physics, collision, and rendering engine directly on top of WPF Canvas.
 
-To ensure the game runs smoothly with hundreds of enemies on the screen without memory leaks or frame drops, I implemented **Object Pooling** for entity management and spatial grid partitioning for collision detection.
+To ensure the game runs smoothly with hundreds of enemies on the screen without memory leaks or frame drops, I implemented **Object Pooling** for entity management and spatial grid partitioning for collision detection. Furthermore, the project strictly follows the **MVVM architecture** for clean code separation and utilizes **SQLite** for persisting a local leaderboard system.
 
 ## ✨ Key Features
 
